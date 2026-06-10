@@ -236,3 +236,121 @@ export const TIME_PERIOD_NAMES: Record<TimePeriod, string> = {
   [TimePeriod.YEAR]: '年度珍藏',
   [TimePeriod.ALL]: '全部时光'
 }
+
+export interface TourStep {
+  hallId: string
+  sectionId: string
+  order: number
+  title: string
+  description: string
+  exhibitCount: number
+}
+
+export interface TourReward {
+  itemId: string
+  count: number
+  name: string
+  icon: string
+  rarity: ItemRarity
+}
+
+export interface GalleryTourState {
+  userId: string
+  tourStarted: boolean
+  tourCompleted: boolean
+  currentStepIndex: number
+  visitedSections: string[]
+  unlockedRewards: string[]
+  startedAt: number | null
+  completedAt: number | null
+}
+
+export const TOUR_ROUTE: TourStep[] = [
+  {
+    hallId: 'theme-hall',
+    sectionId: 'love-letters',
+    order: 0,
+    title: '情书廊',
+    description: '探索那些在数字世界中慢慢腐烂的爱意，感受每一个像素承载的深情。',
+    exhibitCount: 0
+  },
+  {
+    hallId: 'theme-hall',
+    sectionId: 'nightmares',
+    order: 1,
+    title: '梦魇厅',
+    description: '踏入令人不安的梦境记录，在像素破碎处窥视潜意识的深渊。',
+    exhibitCount: 0
+  },
+  {
+    hallId: 'theme-hall',
+    sectionId: 'everyday',
+    order: 2,
+    title: '日常馆',
+    description: '欣赏平凡日子里的点滴记录，时间让这些普通的瞬间变得珍贵而模糊。',
+    exhibitCount: 0
+  },
+  {
+    hallId: 'style-hall',
+    sectionId: 'blur-gallery',
+    order: 3,
+    title: '朦胧之境',
+    description: '在模糊中寻找记忆的轮廓，如同隔着毛玻璃看过去的时光。',
+    exhibitCount: 0
+  },
+  {
+    hallId: 'style-hall',
+    sectionId: 'wave-gallery',
+    order: 4,
+    title: '涟漪水域',
+    description: '看文字在时间的水面上荡漾，形成美丽而忧伤的波纹。',
+    exhibitCount: 0
+  },
+  {
+    hallId: 'time-hall',
+    sectionId: 'time-today',
+    order: 5,
+    title: '今日展品',
+    description: '感受新鲜出炉的日记温度，此刻的真实尚未被时间侵蚀。',
+    exhibitCount: 0
+  },
+  {
+    hallId: 'time-hall',
+    sectionId: 'time-all',
+    order: 6,
+    title: '全部时光',
+    description: '纵览所有时光的集合，见证数字存在从新鲜到腐朽的完整生命周期。',
+    exhibitCount: 0
+  }
+]
+
+export const TOUR_REWARDS: TourReward[] = [
+  {
+    itemId: 'repairPatch_common',
+    count: 3,
+    name: '修复补丁',
+    icon: '🩹',
+    rarity: ItemRarity.COMMON
+  },
+  {
+    itemId: 'timeCrystal_common',
+    count: 2,
+    name: '时间水晶',
+    icon: '💎',
+    rarity: ItemRarity.COMMON
+  },
+  {
+    itemId: 'memoryFragment_common',
+    count: 3,
+    name: '记忆碎片',
+    icon: '🧩',
+    rarity: ItemRarity.COMMON
+  },
+  {
+    itemId: 'repairPatch_rare',
+    count: 1,
+    name: '高级修复补丁',
+    icon: '✨',
+    rarity: ItemRarity.RARE
+  }
+]
