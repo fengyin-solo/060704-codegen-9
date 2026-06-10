@@ -77,12 +77,14 @@ async function init() {
     }
   }
 
-  if (userStore.currentUserId && !isTourInitialized.value) {
-    galleryTourStore.init(userStore.currentUserId)
-    isTourInitialized.value = true
+  if (userStore.currentUserId) {
+    if (!isTourInitialized.value) {
+      galleryTourStore.init(userStore.currentUserId)
+      isTourInitialized.value = true
+    }
     setTimeout(() => {
       galleryTourStore.showWelcome()
-    }, 500)
+    }, 600)
   }
   
   isLoading.value = false
@@ -122,13 +124,16 @@ function handleVisitCurrentSection() {
 }
 
 function handleStartTour() {
-  if (userStore.currentUserId) {
+  if (userStore.currentUserId && !isTourInitialized.value) {
     galleryTourStore.init(userStore.currentUserId)
+    isTourInitialized.value = true
   }
   galleryTourStore.startTour()
-  if (galleryTourStore.currentStep) {
-    handleGotoStep(galleryTourStore.currentStep.hallId, galleryTourStore.currentStep.sectionId)
-  }
+  setTimeout(() => {
+    if (galleryTourStore.currentStep) {
+      handleGotoStep(galleryTourStore.currentStep.hallId, galleryTourStore.currentStep.sectionId)
+    }
+  }, 50)
 }
 
 function handleRestartTour() {
@@ -187,8 +192,9 @@ onMounted(() => {
       </p>
     </div>
 
-    <div v-if="!isLoading && !galleryTourStore.isFirstTime" class="space-y-4">
+    <div v-if="!isLoading" class="space-y-4">
       <TourProgressBar
+        v-if="galleryTourStore.isInProgress || galleryTourStore.isCompleted"
         @restart="handleRestartTour"
       />
 
@@ -203,7 +209,7 @@ onMounted(() => {
               首次参观？开启展厅导览任务
             </div>
             <div class="font-vt323 text-sm text-gray-400">
-              跟随指定路线浏览，解锁专属道具奖励
+              跟随指定路线浏览7个展区，解锁专属道具奖励
             </div>
           </div>
         </div>
@@ -212,6 +218,29 @@ onMounted(() => {
           @click="handleStartTour"
         >
           🚀 开始导览
+        </button>
+      </div>
+
+      <div 
+        v-if="galleryTourStore.isCompleted"
+        class="bg-green-500/10 rounded-lg border border-green-500/30 p-4 flex items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">🏆</span>
+          <div>
+            <div class="font-vt323 text-lg text-green-400">
+              导览任务已完成！
+            </div>
+            <div class="font-vt323 text-sm text-gray-400">
+              你已领取全部奖励，可自由探索所有展区
+            </div>
+          </div>
+        </div>
+        <button 
+          class="btn-pixel text-green-400 border-green-400 whitespace-nowrap"
+          @click="handleRestartTour"
+        >
+          🔄 重新导览
         </button>
       </div>
     </div>

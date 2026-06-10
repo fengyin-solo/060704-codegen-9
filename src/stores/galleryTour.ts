@@ -77,6 +77,17 @@ export const useGalleryTourStore = defineStore('galleryTour', () => {
     const saved = storage.getGalleryTourState(userId)
     if (saved) {
       tourState.value = saved
+    } else {
+      tourState.value = {
+        userId,
+        tourStarted: false,
+        tourCompleted: false,
+        currentStepIndex: 0,
+        visitedSections: [],
+        unlockedRewards: [],
+        startedAt: null,
+        completedAt: null
+      }
     }
   }
 

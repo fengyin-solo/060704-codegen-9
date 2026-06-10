@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { RouterView, useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { useInventoryStore } from '@/stores/inventory'
+import { useGalleryTourStore } from '@/stores/galleryTour'
 import { pluginLoader } from '@/engine/PluginLoader'
 import NavBar from '@/components/common/NavBar.vue'
 
@@ -31,6 +32,11 @@ onMounted(async () => {
     }
   }, 100)
   
+  if (isLoggedIn.value) {
+    const galleryTourStore = useGalleryTourStore()
+    galleryTourStore.init(userStore.currentUserId!)
+  }
+  
   if (!isLoggedIn.value && route.path !== '/login') {
     router.push('/login')
   }
@@ -42,6 +48,9 @@ function handleLogin(userName: string) {
   
   const inventoryStore = useInventoryStore()
   inventoryStore.init(user.id)
+  
+  const galleryTourStore = useGalleryTourStore()
+  galleryTourStore.init(user.id)
   
   router.push('/')
 }
